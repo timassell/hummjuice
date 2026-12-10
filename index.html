@@ -98,7 +98,7 @@ h2{font-family:var(--display);font-size:clamp(38px,5vw,64px);line-height:1;margi
 
 form .group{margin-bottom:24px}
 .label{display:block;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt label{display:block;border:var(--border);border-radius:18px;padding:14px;cursor:pointer;text-align:center;background:var(--bg);transition:all .15s;height:100%}
 .opt label b{display:block;font-size:18px}
@@ -225,7 +225,7 @@ footer .logo{justify-content:center;margin-bottom:10px}
           <text x="100" y="186" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">HUMM</text>
           <text x="100" y="208" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">JUICE</text>
           <text x="100" y="236" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="12" fill="#1B0B2E">NECTAR · NO DYE</text>
-          <text x="100" y="256" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="600" font-size="11" fill="#1B0B2E">32 FL OZ</text>
+          <text x="100" y="256" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="600" font-size="11" fill="#1B0B2E">12 FL OZ</text>
           <path d="M60 110 q-6 60 0 140" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/>
         </svg>
         <svg class="bird" viewBox="0 0 170 120" aria-hidden="true">
@@ -282,9 +282,8 @@ footer .logo{justify-content:center;margin-bottom:10px}
             <div class="group">
               <span class="label">1 · Size</span>
               <div class="opts">
-                <div class="opt"><input type="radio" name="size" id="s32" value="32" checked><label for="s32"><b>32 oz</b><small>1 bottle</small><span class="price">$12</span></label></div>
-                <div class="opt"><input type="radio" name="size" id="s64" value="64"><label for="s64"><b>64 oz</b><small>Big bottle</small><span class="price">$20</span></label></div>
-                <div class="opt"><input type="radio" name="size" id="s4" value="4pk"><label for="s4"><b>4-Pack</b><small>4 × 32 oz</small><span class="price">$40</span></label></div>
+                <div class="opt"><input type="radio" name="size" id="s12" value="12" checked><label for="s12"><b>12 oz</b><small>1 bottle</small><span class="price">$10</span></label></div>
+                <div class="opt"><input type="radio" name="size" id="s2" value="2pk"><label for="s2"><b>2-Pack</b><small>2 × 12 oz</small><span class="price">$18</span></label></div>
               </div>
             </div>
             <div class="group">
@@ -366,7 +365,7 @@ footer .logo{justify-content:center;margin-bottom:10px}
 const mem={};
 const store={get(k){try{return store.get(k)}catch(e){return mem[k]??null}},set(k,v){try{store.set(k,v)}catch(e){mem[k]=v}}};
 // ---------- order form ----------
-const PRICES={ '32':{label:'32 oz bottle',price:12}, '64':{label:'64 oz bottle',price:20}, '4pk':{label:'4-Pack (4 × 32 oz)',price:40} };
+const PRICES={ '12':{label:'12 oz bottle',price:10}, '2pk':{label:'2-Pack (2 × 12 oz)',price:18} };
 const FREE_SHIP=35, SHIP=6.95, SUB_OFF=.15;
 const form=document.getElementById('order'), qtyEl=document.getElementById('qty');
 let qty=1;
