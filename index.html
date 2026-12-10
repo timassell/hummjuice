@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pop-sunnycheck">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humm Juice · Hummingbird Nectar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --radius:28px; --shadow:8px 8px 0 var(--ink); --border:4px solid var(--ink);
+}
+[data-theme^="pop"]{
+  --em:var(--accent);
+  --bg:#FFE94D; --bg2:#FF4FA3; --ink:#1B0B2E; --paper:#FFFFFF; --accent:#FF4FA3; --accent2:#2EE6C9; --accent3:#FF7A1A;
+  --display:'Bungee',system-ui; --body:'Rubik',system-ui; --heroText:#1B0B2E;
+  --pattern:radial-gradient(circle at 20% 30%,#FF4FA3 0 9px,transparent 10px),radial-gradient(circle at 70% 70%,#2EE6C9 0 7px,transparent 8px);
+  --patternSize:90px 90px;
+}
+
+
+[data-theme="pop-sunnycheck"]{
+  --bg:#FFE94D; --bg2:#7FD6FF; --ink:#0B1F4D; --paper:#FFFFFF; --accent:#1F5BFF; --accent2:#7FD6FF; --accent3:#FFFFFF;
+  --em:#7FD6FF; --heroText:#0B1F4D;
+  --pattern:conic-gradient(rgba(31,91,255,.13) 25%,transparent 0 50%,rgba(31,91,255,.13) 0 75%,transparent 0);
+  --patternSize:70px 70px;
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+button{font:inherit;cursor:pointer}
+
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;color:var(--heroText);text-decoration:none}
+.logo svg{width:42px;height:42px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:700}
+nav ul a{text-decoration:none;color:var(--heroText)}
+.pill{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:var(--border);box-shadow:var(--shadow)}
+
+/* hero */
+.hero{position:relative;background-image:var(--pattern);background-size:var(--patternSize);padding-bottom:90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:40px}
+.eyebrow{display:inline-block;background:var(--accent2);color:var(--ink);font-weight:800;padding:8px 16px;border-radius:999px;border:var(--border);margin-bottom:22px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-size:clamp(48px,8vw,108px);line-height:.92;color:var(--heroText);margin-bottom:24px;font-weight:400}
+h1 em{font-style:normal;color:var(--accent);display:inline-block}
+[data-theme^="pop"] h1 em{color:var(--em);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink)}
+.lede{font-size:21px;line-height:1.5;max-width:520px;color:var(--heroText);opacity:.92;margin-bottom:32px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ghost{color:var(--heroText);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* bottle */
+.stage{position:relative;height:520px;display:grid;place-items:center}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--bg2);border:var(--border)}
+.bottle{position:relative;width:200px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(10px 14px 0 rgba(0,0,0,.25))}
+.bird{position:absolute;width:170px;top:40px;right:0;animation:hover 2.4s ease-in-out infinite}
+.bird .wing{transform-origin:62px 46px;animation:flap .09s linear infinite alternate}
+@keyframes flap{from{transform:rotate(-38deg) scaleY(1)}to{transform:rotate(18deg) scaleY(.35)}}
+@keyframes hover{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,-12px)}}
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}
+.sticker{position:absolute;bottom:60px;left:10px;width:130px;height:130px;border-radius:50%;background:var(--accent3);border:var(--border);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:16px;line-height:1.05;transform:rotate(-12deg);color:var(--ink);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(348deg)}}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;border-block:var(--border);padding:16px 0;font-family:var(--display);font-size:26px}
+.marquee div{display:inline-block;animation:scroll 22s linear infinite}
+.marquee span{margin:0 28px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:100px 0}
+h2{font-family:var(--display);font-size:clamp(38px,5vw,64px);line-height:1;margin-bottom:18px;font-weight:400}
+.sub{font-size:19px;max-width:640px;line-height:1.5;margin-bottom:46px;opacity:.85}
+
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--paper);border:var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card .ico{font-size:42px;margin-bottom:12px}
+.card h3{font-family:var(--display);font-size:22px;margin-bottom:8px;font-weight:400}
+.card p{line-height:1.5;opacity:.85}
+.why .card:nth-child(1){background:var(--accent);color:#fff}
+.why .card:nth-child(3){background:var(--accent2)}
+
+/* shop */
+.shop{background:var(--bg2);border-block:var(--border)}
+.shop-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.product{position:sticky;top:20px;text-align:center}
+.product .bottle{width:230px;margin:10px auto 20px;display:block}
+.product h3{font-family:var(--display);font-size:34px;margin-bottom:6px;font-weight:400}
+.facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.facts span{font-size:13px;font-weight:700;border:2px solid currentColor;padding:6px 12px;border-radius:999px}
+
+form .group{margin-bottom:24px}
+.label{display:block;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;border:var(--border);border-radius:18px;padding:14px;cursor:pointer;text-align:center;background:var(--bg);transition:all .15s;height:100%}
+.opt label b{display:block;font-size:18px}
+.opt label small{opacity:.75}
+.opt label .price{display:block;font-family:var(--display);font-size:22px;margin-top:6px}
+.opt input:checked+label{background:var(--accent);color:#fff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.opt input:focus-visible+label{outline:3px dashed var(--accent3);outline-offset:3px}
+.qty{display:inline-flex;align-items:center;border:var(--border);border-radius:999px;overflow:hidden;background:var(--bg)}
+.qty button{width:52px;height:52px;border:0;background:transparent;font-size:24px;font-weight:900;color:inherit}
+.qty output{min-width:44px;text-align:center;font-size:22px;font-weight:900}
+.toggle{display:flex;gap:12px;align-items:center;font-weight:700;cursor:pointer}
+.toggle input{width:26px;height:26px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field input{width:100%;padding:14px 16px;border:var(--border);border-radius:14px;font:inherit;font-size:16px;background:var(--paper);color:inherit}
+.field input:focus{outline:3px solid var(--accent3);outline-offset:1px}
+.field input.bad{border-color:#E11D48;background:#FFE4EA;color:#111}
+.err{color:#B00020;font-weight:700;font-size:13px;margin-top:4px;display:none}
+.field.invalid .err{display:block}
+.summary{background:var(--paper);border:var(--border);border-radius:20px;padding:20px;margin:24px 0}
+.summary div{display:flex;justify-content:space-between;padding:6px 0}
+.summary .total{border-top:3px dashed currentColor;margin-top:8px;padding-top:12px;font-family:var(--display);font-size:28px}
+.save{color:var(--accent);font-weight:800}
+.buy{width:100%;padding:20px;font-family:var(--display);font-size:24px;background:var(--ink);color:var(--bg);border:var(--border);border-radius:999px;box-shadow:var(--shadow);transition:transform .15s}
+.buy:hover{transform:translateY(-3px) scale(1.01)}
+.buy:disabled{opacity:.6;cursor:wait}
+.panel{background:var(--paper);border:var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.ship-note{text-align:center;font-size:14px;margin-top:12px;opacity:.8}
+
+/* confirmation */
+.confirm{display:none;text-align:center;padding:30px 10px}
+.confirm.show{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.confirm h3{font-family:var(--display);font-size:40px;margin:10px 0;font-weight:400}
+.confirm .num{display:inline-block;background:var(--accent2);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:900;margin:12px 0;border:var(--border)}
+.confirm ul{list-style:none;text-align:left;max-width:360px;margin:18px auto;line-height:1.8}
+
+/* colorado */
+.colorado{position:relative;background:var(--bg2);border-bottom:var(--border);padding-top:0}
+.colorado .peaks{display:block;width:100%;height:120px;margin-bottom:60px;background:var(--bg)}
+.co-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-bottom:10px}
+.stamp{width:190px;height:190px;border-radius:50%;background:var(--paper);border:var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(10deg);outline:3px dashed var(--accent);outline-offset:-16px;font-weight:800;font-size:11px;letter-spacing:.12em}
+.stamp b{font-family:var(--display);font-size:24px;font-weight:400;letter-spacing:0;color:var(--accent);margin:4px 0}
+.co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.co-grid .card:nth-child(2n){transform:rotate(1.2deg)}
+.co-grid .card:nth-child(2n+1){transform:rotate(-1deg)}
+.co-grid .card:hover{transform:translateY(-6px) rotate(0)}
+.co-grid .card:nth-child(2){background:var(--accent);color:#fff}
+
+/* feeder coming soon */
+.soon{position:relative;overflow:hidden}
+.soon-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:56px;position:relative;overflow:hidden}
+.soon-box h2{color:inherit!important;text-shadow:none!important}
+.tape{position:absolute;top:30px;right:-60px;transform:rotate(35deg);background:var(--accent3);color:var(--ink);font-family:'Bungee',sans-serif;padding:10px 80px;font-size:16px;letter-spacing:.1em}
+.feeder{width:100%;max-width:320px;margin:0 auto;display:block;filter:blur(0);animation:bob 5s ease-in-out infinite}
+.feeder-wrap{position:relative}
+.feeder-wrap::after{content:"?";position:absolute;top:10%;right:16%;font-family:'Bungee',sans-serif;font-size:90px;color:var(--accent);transform:rotate(14deg)}
+.wl{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.wl input{flex:1;min-width:220px;padding:16px 20px;border-radius:999px;border:3px solid currentColor;font:inherit;font-size:16px;background:rgba(255,255,255,.95);color:#111}
+.wl button{padding:16px 26px;border-radius:999px;border:3px solid currentColor;background:var(--accent);color:#fff;font-weight:900;font-size:16px}
+.wl-msg{margin-top:12px;font-weight:800;min-height:24px}
+
+footer{padding:50px 0 120px;text-align:center;font-weight:700}
+footer .logo{justify-content:center;margin-bottom:10px}
+
+@media (max-width:900px){
+  .hero-grid,.shop-grid,.soon-box{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .co-grid{grid-template-columns:1fr;gap:26px}.co-head{grid-template-columns:1fr}.stamp{width:160px;height:160px}
+  nav ul{display:none}
+  .stage{height:420px}
+  .product{position:static}
+  .soon-box{padding:34px}
+  
+}
+@media (max-width:520px){.co-grid{grid-template-columns:1fr}.logo{font-size:18px;gap:6px}.logo svg{width:32px;height:32px}nav .pill{padding:10px 14px;font-size:14px;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}.opts{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.row,.row3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- reusable SVGs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="nectar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF5"/><stop offset="1" stop-color="#FFE9A8"/>
+    </linearGradient>
+    <symbol id="hb" viewBox="0 0 170 120">
+      <path d="M8 62 L54 58" stroke="#1B0B2E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M118 66 L162 92 L150 70 L166 66 Z" fill="#2EE6C9" stroke="#1B0B2E" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="96" cy="66" rx="36" ry="20" fill="#2EE6C9" stroke="#1B0B2E" stroke-width="3.5"/>
+      <path d="M70 72 Q92 92 120 74" fill="#FF4FA3" stroke="#1B0B2E" stroke-width="3"/>
+      <circle cx="64" cy="56" r="17" fill="#13B89E" stroke="#1B0B2E" stroke-width="3.5"/>
+      <path d="M52 64 Q62 80 78 66" fill="#FF2E7E" stroke="#1B0B2E" stroke-width="3"/>
+      <circle cx="61" cy="52" r="4" fill="#1B0B2E"/><circle cx="60" cy="51" r="1.4" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><svg viewBox="0 0 170 120"><use href="#hb"/></svg>HUMMJUICE</a>
+      <ul><li><a href="#why">Why us</a></li><li><a href="#colorado">Colorado</a></li><li><a href="#feeder">Feeder</a></li></ul>
+      <a class="pill" href="#shop">Shop nectar</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">🌺 Fresh batch just dropped</span>
+        <h1>Rocket fuel for <em>tiny</em> birds.</h1>
+        <p class="lede">One perfect nectar. Pure cane sugar, the 4:1 ratio hummingbirds go wild for, and zero red dye. Ever. Pour it in and watch your yard turn into an air show.</p>
+        <div class="cta-row">
+          <a class="pill" href="#shop">Get the nectar →</a>
+          <a class="ghost" href="#feeder">Feeder coming soon 👀</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="blob"></div>
+        <svg class="bottle" viewBox="0 0 200 340" aria-label="Bottle of Humm Juice nectar">
+          <rect x="74" y="6" width="52" height="34" rx="8" fill="var(--accent)" stroke="#1B0B2E" stroke-width="5"/>
+          <path d="M80 40 h40 v22 c0 10 50 26 50 64 v176 c0 18 -14 30 -30 30 h-80 c-16 0 -30 -12 -30 -30 v-176 c0 -38 50 -54 50 -64 z" fill="url(#nectar)" stroke="#1B0B2E" stroke-width="5"/>
+          <rect x="34" y="140" width="132" height="130" rx="16" fill="var(--accent2)" stroke="#1B0B2E" stroke-width="5"/>
+          <text x="100" y="186" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">HUMM</text>
+          <text x="100" y="208" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">JUICE</text>
+          <text x="100" y="236" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="12" fill="#1B0B2E">NECTAR · NO DYE</text>
+          <text x="100" y="256" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="600" font-size="11" fill="#1B0B2E">32 FL OZ</text>
+          <path d="M60 110 q-6 60 0 140" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/>
+        </svg>
+        <svg class="bird" viewBox="0 0 170 120" aria-hidden="true">
+          <use href="#hb"/>
+          <path class="wing" d="M88 52 Q110 0 150 6 Q130 30 104 58 Z" fill="#FF4FA3" stroke="#1B0B2E" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <div class="sticker">NO<br>RED<br>DYE!</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>✦ ZERO RED DYE</span><span>✦ PURE CANE SUGAR</span><span>✦ 4:1 RATIO</span><span>✦ MADE IN SMALL BATCHES</span><span>✦ BIRD-APPROVED</span><span>✦ FEEDER DROPPING SOON</span>
+  <span>✦ ZERO RED DYE</span><span>✦ PURE CANE SUGAR</span><span>✦ 4:1 RATIO</span><span>✦ MADE IN SMALL BATCHES</span><span>✦ BIRD-APPROVED</span><span>✦ FEEDER DROPPING SOON</span>
+</div></div>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Why birds lose it.</h2>
+    <p class="sub">We obsessed over one recipe so you don't have to mix, measure or guess.</p>
+    <div class="why-grid">
+      <div class="card"><div class="ico">🚫</div><h3>No red dye</h3><p>Hummers find feeders by the feeder's color, not the juice. Dye is just stuff they don't need.</p></div>
+      <div class="card"><div class="ico">🍬</div><h3>Pure cane sugar</h3><p>No honey, no corn syrup, no sweeteners. Just what flowers would serve.</p></div>
+      <div class="card"><div class="ico">⚖️</div><h3>The 4:1 ratio</h3><p>Four parts water to one part sugar, the same balance as wildflower nectar.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>Ready to pour</h3><p>Shake, fill, done. No boiling, no cooling, no sticky stovetop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <h2>Grab a bottle.</h2>
+    <p class="sub">One nectar, made right. Here's the lineup. Online ordering opens soon.</p>
+    <div class="shop-grid">
+      <div class="product panel">
+        <svg class="bottle" viewBox="0 0 200 340" aria-hidden="true">
+          <rect x="74" y="6" width="52" height="34" rx="8" fill="var(--accent)" stroke="#1B0B2E" stroke-width="5"/>
+          <path d="M80 40 h40 v22 c0 10 50 26 50 64 v176 c0 18 -14 30 -30 30 h-80 c-16 0 -30 -12 -30 -30 v-176 c0 -38 50 -54 50 -64 z" fill="url(#nectar)" stroke="#1B0B2E" stroke-width="5"/>
+          <rect x="34" y="140" width="132" height="130" rx="16" fill="var(--accent2)" stroke="#1B0B2E" stroke-width="5"/>
+          <text x="100" y="186" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">HUMM</text>
+          <text x="100" y="208" text-anchor="middle" font-family="Bungee, sans-serif" font-size="19" fill="#1B0B2E">JUICE</text>
+          <text x="100" y="236" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="12" fill="#1B0B2E">NECTAR · NO DYE</text>
+        </svg>
+        <h3>Humm Juice Nectar</h3>
+        <p>Ready-to-use · Clear formula</p>
+        <div class="facts"><span>No dye</span><span>Cane sugar</span><span>4:1</span><span>Refrigerate after opening</span></div>
+      </div>
+
+      <div class="panel">
+        <form id="order" novalidate>
+          <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
+          <div id="formBody">
+            <div class="group">
+              <span class="label">1 · Size</span>
+              <div class="opts">
+                <div class="opt"><input type="radio" name="size" id="s32" value="32" checked><label for="s32"><b>32 oz</b><small>1 bottle</small><span class="price">$12</span></label></div>
+                <div class="opt"><input type="radio" name="size" id="s64" value="64"><label for="s64"><b>64 oz</b><small>Big bottle</small><span class="price">$20</span></label></div>
+                <div class="opt"><input type="radio" name="size" id="s4" value="4pk"><label for="s4"><b>4-Pack</b><small>4 × 32 oz</small><span class="price">$40</span></label></div>
+              </div>
+            </div>
+            <div class="group">
+              <span class="label">2 · Quantity</span>
+              <div class="qty"><button type="button" id="minus" aria-label="Decrease quantity">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Increase quantity">+</button></div>
+            </div>
+            <div class="group">
+              <label class="toggle"><input type="checkbox" id="sub"> Subscribe & save 15% (ships every 4 weeks, cancel anytime)</label>
+            </div>
+            <div class="summary" id="summary"></div>
+            <button class="buy" type="button" id="buyBtn" disabled style="opacity:.6;cursor:not-allowed">Ordering opens soon 🐦</button>
+            <p class="ship-note">Online ordering isn't open yet. Check back soon!</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="colorado" id="colorado">
+  <svg class="peaks" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160 L0 120 L120 40 L200 100 L330 10 L450 110 L560 50 L660 120 L790 20 L900 100 L1010 45 L1110 110 L1200 70 L1200 160 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M300 30 L330 10 L362 34 L345 30 L330 42 L316 30 Z M765 40 L790 20 L818 44 L800 40 L790 50 L778 40 Z" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap">
+    <div class="co-head">
+      <div>
+        <span class="eyebrow">🏔️ Elevation: very high. Prices: not.</span>
+        <h2>Made with Rocky Mountain water. Obviously.</h2>
+        <p class="sub">Hand-stirred in Colorado by people who now talk to birds more than to other people. We're fine. Everything's fine.</p>
+      </div>
+      <div class="stamp" aria-label="Hand made in Colorado badge">
+        <span>HAND MADE IN</span><b>COLORADO</b><span>EST. ABOVE SEA LEVEL</span>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="card"><div class="ico">🥄</div><h3>Hand-stirred. Literally.</h3><p>Every batch gets stirred by hand with a spoon that's honestly too big. Our forearms are enormous. No regrets.</p></div>
+      <div class="card"><div class="ico">🐦</div><h3>Thirsty little stinkers</h3><p>The local hummingbirds drink it faster than we can make it. We stir, they slurp, we stir faster. Honestly, we're losing.</p></div>
+      <div class="card"><div class="ico">🦌</div><h3>Zero moose involved</h3><p>No moose took part in making this product. One did watch, though, and he seemed impressed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soon" id="feeder">
+  <div class="wrap">
+    <div class="soon-box">
+      <div class="tape">COMING SOON</div>
+      <div>
+        <span class="eyebrow">🛠️ In the workshop</span>
+        <h2>The Humm Juice Feeder.</h2>
+        <p style="font-size:19px;line-height:1.5;opacity:.9">A bold, easy-clean feeder built to pair with our nectar. Wide mouth, bee guards, and colors you can see from the kitchen window. Stay tuned for launch day.</p>
+        
+      </div>
+      <div class="feeder-wrap">
+        <svg class="feeder" viewBox="0 0 260 300" aria-label="Silhouette of the upcoming feeder">
+          <path d="M130 6 v34" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="130" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="96" y="40" width="68" height="30" rx="10" fill="var(--accent)" stroke="currentColor" stroke-width="5"/>
+          <path d="M92 70 h76 l10 110 h-96 z" fill="rgba(255,255,255,.2)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="130" cy="200" rx="118" ry="34" fill="var(--accent3)" stroke="currentColor" stroke-width="5"/>
+          <ellipse cx="130" cy="192" rx="118" ry="30" fill="var(--accent)" stroke="currentColor" stroke-width="5"/>
+          <g fill="var(--accent3)" stroke="currentColor" stroke-width="4">
+            <circle cx="40" cy="190" r="12"/><circle cx="90" cy="206" r="12"/><circle cx="170" cy="206" r="12"/><circle cx="220" cy="190" r="12"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#top" style="color:inherit"><svg viewBox="0 0 170 120"><use href="#hb"/></svg>HUMMJUICE</a>
+  <p>Small-batch hummingbird nectar · © 2026</p>
+</footer>
+
+
+<script>
+// ---------- safe storage (works even where localStorage is blocked) ----------
+const mem={};
+const store={get(k){try{return store.get(k)}catch(e){return mem[k]??null}},set(k,v){try{store.set(k,v)}catch(e){mem[k]=v}}};
+// ---------- order form ----------
+const PRICES={ '32':{label:'32 oz bottle',price:12}, '64':{label:'64 oz bottle',price:20}, '4pk':{label:'4-Pack (4 × 32 oz)',price:40} };
+const FREE_SHIP=35, SHIP=6.95, SUB_OFF=.15;
+const form=document.getElementById('order'), qtyEl=document.getElementById('qty');
+let qty=1;
+const money=n=>'$'+n.toFixed(2);
+
+function calc(){
+  const size=form.size.value, item=PRICES[size];
+  const subtotal=item.price*qty;
+  const discount=document.getElementById('sub').checked?subtotal*SUB_OFF:0;
+  const after=subtotal-discount;
+  const shipping=after>=FREE_SHIP?0:SHIP;
+  return {size,item,qty,subtotal,discount,shipping,total:after+shipping,subscribe:discount>0};
+}
+function render(){
+  const c=calc();
+  qtyEl.textContent=qty;
+  document.getElementById('summary').innerHTML=`
+    <div><span>${c.qty} × ${c.item.label}</span><span>${money(c.subtotal)}</span></div>
+    ${c.discount?`<div class="save"><span>Subscribe & save 15%</span><span>−${money(c.discount)}</span></div>`:''}
+    <div><span>Shipping</span><span>${c.shipping?money(c.shipping):'FREE 🎉'}</span></div>
+    ${c.shipping?`<div style="font-size:13px;opacity:.8"><span>Add ${money(FREE_SHIP-(c.subtotal-c.discount))} more for free shipping</span></div>`:''}
+    <div class="total"><span>Total</span><span>${money(c.total)}</span></div>`;
+}
+document.getElementById('minus').onclick=()=>{qty=Math.max(1,qty-1);render()};
+document.getElementById('plus').onclick=()=>{qty=Math.min(24,qty+1);render()};
+form.addEventListener('change',render);
+
+
+form.addEventListener('submit',e=>e.preventDefault());
+render();
+
+</script>
+</body>
+</html>
